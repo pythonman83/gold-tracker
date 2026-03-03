@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="dark" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MODE 83 — Suivi en temps réel du cours de l'or en euros. Prix au gramme, à l'once et au kilo. Graphique interactif et convertisseur.">
+    <meta name="author" content="MODE 83 - Jean-Claude Lugo">
+    <meta name="theme-color" content="#0B1120">
+    <title>🥇 MODE 83 — Cours de l'Or en Direct EUR</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥇</text></svg>" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Raleway:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+:root{--gold:#d4a537;--gold-light:#f0c75e;--gold-bright:#ffd966;--gold-deep:#b8860b;--gold-muted:#a68b3c;--gold-dark:#8b6914;--amber:#c9851a;--noir:#07060a;--noir-1:#0c0b12;--noir-2:#12101c;--noir-3:#1a1728;--text-primary:#f5f0e5;--text-secondary:#c5bba8;--text-muted:#8a8070;--green:#00d68f;--green-glow:rgba(0,214,143,.15);--red:#ff5c5c;--red-glow:rgba(255,92,92,.15);--blue:#5b8cff;--purple:#a78bfa;--gradient-gold:linear-gradient(135deg,#8b6914 0%,#b8860b 25%,#d4a537 50%,#f0c75e 75%,#d4a537 100%);--gradient-gold-btn:linear-gradient(135deg,#b8860b 0%,#d4a537 40%,#f0c75e 100%);--gradient-dark:linear-gradient(160deg,#05040a 0%,#0a0912 40%,#12101c 100%);--glass:rgba(16,14,24,.78);--glass-border:rgba(212,165,55,.1);--shadow:0 8px 32px rgba(0,0,0,.45);--shadow-gold:0 0 50px rgba(212,165,55,.15);--radius:18px;--radius-lg:24px;--ease:cubic-bezier(.16,1,.3,1);--transition:all .35s cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(212,165,55,.08),0 0 60px rgba(184,134,11,.04)}50%{box-shadow:0 0 35px rgba(212,165,55,.16),0 0 80px rgba(184,134,11,.07)}}
+@keyframes flash-g{0%{background:rgba(0,214,143,.12)}100%{background:transparent}}
+@keyframes flash-r{0%{background:rgba(255,92,92,.12)}100%{background:transparent}}
+@keyframes orbit{0%{transform:rotate(0) translateX(150px) rotate(0)}100%{transform:rotate(360deg) translateX(150px) rotate(-360deg)}}
+@keyframes orbit2{0%{transform:rotate(120deg) translateX(210px) rotate(-120deg)}100%{transform:rotate(480deg) translateX(210px) rotate(-480deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+html{scroll-behavior:smooth}
+body{font-family:'Raleway',sans-serif;background:var(--noir);color:var(--text-primary);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 50% at 25% 15%,rgba(212,165,55,.03) 0%,transparent 100%),radial-gradient(ellipse 50% 40% at 75% 85%,rgba(184,134,11,.02) 0%,transparent 100%);pointer-events:none;z-index:0}
+::selection{background:rgba(212,165,55,.3);color:var(--gold-bright)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--noir-2)}::-webkit-scrollbar-thumb{background:var(--gradient-gold-btn);border-radius:10px}
+h1,h2,h3,h4,h5{font-family:'Cinzel',serif}
+.skip-link{position:absolute;top:-50px;left:0;background:var(--gold);color:#0a0a0f;padding:8px 16px;z-index:10000;transition:top .2s;font-weight:700;border-radius:0 0 8px 0;text-decoration:none}.skip-link:focus{top:0}
+
+/* NAVBAR */
+.navbar-g{background:linear-gradient(135deg,rgba(12,11,18,.96),rgba(26,23,40,.92));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(212,165,55,.1);transition:var(--transition)}
+.navbar-g::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,165,55,.25) 50%,transparent)}
+.navbar-g.scrolled{box-shadow:0 12px 48px rgba(0,0,0,.5)}
+.brand-wrap{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.brand-gold-icon{width:44px;height:44px;background:var(--gradient-gold);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 0 24px rgba(212,165,55,.25);transition:var(--transition)}
+.brand-gold-icon:hover{transform:scale(1.1) rotate(-6deg)}
+.brand-text{font-family:'Cinzel',serif;font-weight:800;font-size:1.05rem;color:var(--text-primary);line-height:1.15}
+.brand-text small{font-family:'Raleway',sans-serif;font-weight:500;font-size:.58rem;color:var(--gold-muted);letter-spacing:.1em;text-transform:uppercase;display:block}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.live-dot{display:inline-flex;align-items:center;gap:.4rem;background:rgba(0,214,143,.08);border:1px solid rgba(0,214,143,.2);border-radius:999px;padding:.25rem .7rem;font-size:.73rem;font-weight:600;color:var(--green)}
+.live-dot::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s ease-in-out infinite;box-shadow:0 0 8px var(--green)}
+.live-dot.error{background:rgba(255,92,92,.08);border-color:rgba(255,92,92,.2);color:var(--red)}.live-dot.error::before{background:var(--red);box-shadow:0 0 8px var(--red)}
+.live-dot.loading{background:rgba(212,165,55,.08);border-color:rgba(212,165,55,.2);color:var(--gold)}.live-dot.loading::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.nav-time{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text-muted)}
+.nav-src{font-size:.63rem;font-weight:600;color:var(--text-muted);background:rgba(212,165,55,.06);padding:.2rem .5rem;border-radius:6px}
+
+/* HERO */
+.hero{position:relative;padding:2.5rem 0 1.5rem;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(212,165,55,.035) 0%,transparent 55%);pointer-events:none}
+.orbs{position:absolute;top:50%;left:50%;width:0;height:0;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;animation-timing-function:linear;animation-iteration-count:infinite}
+.orb:nth-child(1){width:5px;height:5px;background:var(--gold-light);opacity:.35;animation:orbit 28s linear infinite}
+.orb:nth-child(2){width:4px;height:4px;background:var(--amber);opacity:.25;animation:orbit2 40s linear infinite}
+.orb:nth-child(3){width:3px;height:3px;background:var(--gold-bright);opacity:.2;animation:orbit 50s linear infinite reverse}
+
+.hero-card{position:relative;z-index:2;background:linear-gradient(145deg,rgba(16,14,24,.88),rgba(12,10,18,.92));backdrop-filter:blur(20px);border:1px solid rgba(212,165,55,.1);border-radius:var(--radius-lg);padding:2.5rem;overflow:hidden;animation:glow 7s ease-in-out infinite}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient-gold)}
+.hero-card::after{content:'Au';position:absolute;top:50%;right:10px;transform:translateY(-50%);font-size:16rem;font-weight:900;font-family:'Cinzel',serif;color:rgba(212,165,55,.025);pointer-events:none;line-height:1}
+
+.price-row{display:flex;align-items:center;gap:.85rem;margin-bottom:.75rem;flex-wrap:wrap}
+.gold-badge-lg{width:56px;height:56px;background:var(--gradient-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;box-shadow:0 0 35px rgba(212,165,55,.3),inset 0 2px 4px rgba(255,255,255,.15)}
+.price-name{font-family:'Cinzel',serif;font-size:1.15rem;font-weight:700;color:var(--text-secondary)}
+.price-name span{color:var(--text-muted);font-size:.85rem;font-weight:500}
+.main-price{font-family:'JetBrains Mono',monospace;font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:.3rem 0;color:var(--text-primary);border-radius:12px;padding:.1rem .3rem;margin-left:-.3rem}
+.main-price.fg{animation:flash-g .6s ease}.main-price.fr{animation:flash-r .6s ease}
+.price-sub{font-family:'JetBrains Mono',monospace;font-size:1.05rem;color:var(--gold-muted);font-weight:600;margin-bottom:.5rem}
+.change-row{display:flex;gap:1rem;flex-wrap:wrap}
+.chg{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .9rem;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700}
+.chg.up{background:var(--green-glow);color:var(--green);border:1px solid rgba(0,214,143,.2)}
+.chg.down{background:var(--red-glow);color:var(--red);border:1px solid rgba(255,92,92,.2)}
+.chg.neutral{background:rgba(255,255,255,.04);color:var(--text-muted);border:1px solid rgba(255,255,255,.08)}
+.chg .lb{font-family:'Raleway',sans-serif;font-size:.72rem;font-weight:600;color:var(--text-muted);margin-right:.2rem}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.sc{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.1rem;position:relative;overflow:hidden;transition:var(--transition)}
+.sc:hover{border-color:rgba(212,165,55,.18);transform:translateY(-2px)}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:var(--transition)}.sc:hover::after{opacity:1}
+.sc:nth-child(1)::after{background:var(--gold)}.sc:nth-child(2)::after{background:var(--amber)}.sc:nth-child(3)::after{background:var(--green)}.sc:nth-child(4)::after{background:var(--red)}.sc:nth-child(5)::after{background:var(--blue)}.sc:nth-child(6)::after{background:var(--purple)}
+.sc-icon{font-size:1.3rem;margin-bottom:.35rem}
+.sc-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:.15rem}
+.sc-val{font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:700;color:var(--text-primary)}
+.sc-sub{font-size:.7rem;color:var(--text-muted);margin-top:.1rem}
+
+/* CHART */
+.chart-sec{margin-top:2rem}
+.chart-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius-lg);overflow:hidden;position:relative}
+.chart-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient-gold)}
+.chart-hdr{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.5rem;border-bottom:1px solid rgba(212,165,55,.06);flex-wrap:wrap;gap:.75rem}
+.chart-t{font-family:'Cinzel',serif;font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:.5rem}.chart-t i{color:var(--gold)}
+.tf-wrap{display:flex;gap:.3rem;background:rgba(255,255,255,.03);border-radius:12px;padding:.25rem}
+.tf{border:none;background:transparent;color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:600;padding:.38rem .75rem;border-radius:9px;cursor:pointer;transition:var(--transition)}
+.tf:hover{color:var(--text-primary);background:rgba(255,255,255,.04)}
+.tf.on{background:rgba(212,165,55,.12);color:var(--gold);box-shadow:0 0 12px rgba(212,165,55,.1)}
+.chart-body{padding:1rem;position:relative;min-height:360px}
+#goldChart{width:100%!important;height:360px!important}
+.chart-ld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;background:var(--glass);z-index:5;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.spin{width:36px;height:36px;border:3px solid rgba(212,165,55,.15);border-top-color:var(--gold);border-radius:50%;animation:rotate .8s linear infinite}
+.chart-ld span{font-size:.85rem;color:var(--text-muted)}
+.chart-ft{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.5rem;border-top:1px solid rgba(212,165,55,.04);font-size:.73rem;color:var(--text-muted);flex-wrap:wrap;gap:.5rem}
+
+/* CONVERTER */
+.conv-sec{margin-top:2rem}
+.conv-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:1.75rem;position:relative;overflow:hidden}
+.conv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient-gold)}
+.conv-title{font-family:'Cinzel',serif;font-weight:800;font-size:1.05rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+.conv-grid{display:grid;grid-template-columns:1fr auto auto 1fr;gap:.75rem;align-items:end}
+.conv-lb{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:.35rem}
+.conv-in{background:rgba(255,255,255,.04);border:1px solid rgba(212,165,55,.1);border-radius:14px;color:var(--text-primary);padding:.8rem 1rem;font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:600;width:100%;transition:var(--transition)}
+.conv-in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,165,55,.12);outline:none;background:rgba(255,255,255,.06)}
+.conv-sel{background:rgba(255,255,255,.04);border:1px solid rgba(212,165,55,.1);border-radius:14px;color:var(--text-primary);padding:.8rem .6rem;font-family:'Raleway',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23d4a537' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right .6rem center;background-size:.8rem;padding-right:2rem;transition:var(--transition)}
+.conv-sel:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,165,55,.12);outline:none}
+.conv-sel option{background:var(--noir-2);color:var(--text-primary)}
+.conv-eq{display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--gold);padding-bottom:.3rem}
+.conv-out{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:600;padding:.8rem 1rem;background:rgba(212,165,55,.04);border:1px solid rgba(212,165,55,.1);border-radius:14px;min-height:50px;display:flex;align-items:center;color:var(--gold-light)}
+
+/* ALERT */
+.alrt-sec{margin-top:2rem}
+.alrt-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:1.75rem;position:relative;overflow:hidden}
+.alrt-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),var(--gold),var(--red))}
+.alrt-title{font-family:'Cinzel',serif;font-weight:800;font-size:1.05rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+.alrt-form{display:grid;grid-template-columns:1fr 1fr auto;gap:1rem;align-items:end}
+.alrt-in{background:rgba(255,255,255,.04);border:1px solid rgba(212,165,55,.1);border-radius:14px;color:var(--text-primary);padding:.7rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.95rem;width:100%;transition:var(--transition)}
+.alrt-in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,165,55,.12);outline:none}
+.btn-g{background:var(--gradient-gold-btn);color:#0a0a0f;border:none;border-radius:999px;padding:.7rem 1.4rem;font-weight:700;font-size:.88rem;cursor:pointer;transition:var(--transition);white-space:nowrap}
+.btn-g:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:var(--shadow-gold)}
+.alrt-tags{margin-top:.75rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.alrt-tag{display:inline-flex;align-items:center;gap:.35rem;background:rgba(212,165,55,.06);border:1px solid rgba(212,165,55,.12);border-radius:999px;padding:.25rem .7rem;font-size:.78rem;font-weight:600;color:var(--gold-light)}
+.alrt-tag .rm{cursor:pointer;opacity:.6;transition:opacity .2s}.alrt-tag .rm:hover{opacity:1;color:var(--red)}
+
+/* INFO */
+.info-sec{margin-top:2rem}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.info-c{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.2rem;text-align:center;transition:var(--transition);position:relative;overflow:hidden}
+.info-c:hover{border-color:rgba(212,165,55,.18);transform:translateY(-3px)}
+.info-c::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient-gold);opacity:0;transition:var(--transition)}.info-c:hover::after{opacity:1}
+.info-ic{font-size:2rem;margin-bottom:.4rem}
+.info-t{font-family:'Cinzel',serif;font-weight:700;font-size:.83rem;color:var(--text-primary);margin-bottom:.2rem}
+.info-v{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.05rem;color:var(--gold-light)}
+.info-d{font-size:.72rem;color:var(--text-muted);margin-top:.2rem}
+
+/* ERROR */
+.err-banner{background:rgba(255,92,92,.06);border:1px solid rgba(255,92,92,.15);border-radius:14px;padding:1rem 1.5rem;margin-bottom:1.5rem;display:none;align-items:center;gap:.75rem;font-size:.88rem;color:var(--red)}
+.err-banner.vis{display:flex}
+.err-banner i{font-size:1.3rem;flex-shrink:0}
+.retry{background:rgba(255,92,92,.12);border:1px solid rgba(255,92,92,.25);color:var(--red);border-radius:999px;padding:.3rem .9rem;font-size:.78rem;font-weight:700;cursor:pointer;transition:var(--transition);white-space:nowrap;margin-left:auto}
+.retry:hover{background:rgba(255,92,92,.2)}
+
+/* PAXG NOTE */
+.paxg-note{background:rgba(212,165,55,.04);border:1px solid rgba(212,165,55,.08);border-radius:12px;padding:.8rem 1.2rem;margin-top:.75rem;font-size:.78rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:.5rem}
+.paxg-note i{color:var(--gold);flex-shrink:0;margin-top:2px}
+
+/* FOOTER */
+.footer-g{background:var(--gradient-dark);padding:2rem 0 1rem;position:relative;margin-top:3rem}
+.footer-g::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient-gold)}
+.footer-in{text-align:center;font-size:.8rem;color:var(--text-muted)}
+.footer-in a{color:var(--gold);text-decoration:none}.footer-in a:hover{color:var(--gold-light)}
+
+/* TOAST */
+.toast-box{position:fixed;top:80px;right:1rem;z-index:10000}
+.tmsg{background:rgba(16,14,24,.95);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:14px;padding:.8rem 1.2rem;margin-bottom:.5rem;animation:fadeUp .3s var(--ease);display:flex;align-items:center;gap:.55rem;font-size:.88rem;color:var(--text-primary);box-shadow:var(--shadow);max-width:380px}
+.tmsg.success{border-left:4px solid var(--green)}.tmsg.error{border-left:4px solid var(--red)}.tmsg.info{border-left:4px solid var(--blue)}.tmsg.warn{border-left:4px solid var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:991.98px){.stats{grid-template-columns:repeat(3,1fr)}.conv-grid{grid-template-columns:1fr auto 1fr}.conv-eq{font-size:1rem}.alrt-form{grid-template-columns:1fr 1fr}.alrt-form>div:last-child{grid-column:1/-1}}
+@media(max-width:767.98px){.stats{grid-template-columns:repeat(2,1fr)}.main-price{font-size:2.2rem}.hero-card{padding:1.5rem}.chart-hdr{flex-direction:column;align-items:flex-start}.info-grid{grid-template-columns:1fr}.alrt-form{grid-template-columns:1fr}.conv-grid{grid-template-columns:1fr}.conv-eq{padding:.5rem 0}}
+@media(max-width:575.98px){.change-row{flex-direction:column}.tf-wrap{flex-wrap:wrap}}
+@media print{body{background:#fff!important;color:#222!important}body::before,.orbs,.footer-g,.toast-box{display:none!important}.hero-card,.chart-card,.sc,.conv-card,.alrt-card,.info-c{background:#f8f8f5!important;border:1px solid #ddd!important;box-shadow:none!important}.main-price,.sc-val,.info-v{color:#222!important}}
+    </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Aller au contenu principal</a>
+<div class="toast-box" id="toastBox" aria-live="polite"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-g navbar-dark fixed-top" id="mainNav" aria-label="Navigation">
+<div class="container-fluid px-3 px-lg-4">
+    <a class="brand-wrap" href="#"><div class="brand-gold-icon">🥇</div><div class="brand-text">MODE 83<small>Gold Tracker</small></div></a>
+    <div class="nav-right">
+        <span class="nav-src d-none d-sm-inline" id="apiSrc">API: ---</span>
+        <div class="live-dot loading" id="liveInd">CHARGEMENT</div>
+        <div class="nav-time d-none d-md-block" id="clock">--:--:--</div>
+    </div>
+</div>
+</nav>
+<div style="height:62px" aria-hidden="true"></div>
+
+<main id="main-content" role="main">
+<div class="container py-3">
+    <div class="err-banner" id="errBan" role="alert"><i class="bi bi-exclamation-triangle-fill"></i><span id="errMsg">Erreur</span><button class="retry" id="retryBtn" type="button"><i class="bi bi-arrow-clockwise me-1"></i>Réessayer</button></div>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="gold-title">
+        <div class="orbs" aria-hidden="true"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+        <div class="hero-card">
+            <div class="price-row">
+                <div class="gold-badge-lg">🥇</div>
+                <div>
+                    <div class="price-name" id="gold-title">Or (Gold) <span>XAU / EUR</span></div>
+                    <div class="d-flex align-items-center gap-2 mt-1">
+                        <span class="badge" style="background:rgba(212,165,55,.12);color:var(--gold);font-size:.68rem;font-weight:700;border-radius:6px;padding:.2em .5em">Métal précieux #1</span>
+                        <span style="font-size:.73rem;color:var(--text-muted)" id="lastUpd">En attente...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="main-price" id="mainP" aria-live="polite">Chargement...</div>
+            <div class="price-sub" id="subP">---</div>
+            <div class="change-row">
+                <div class="chg neutral" id="chg24h"><span class="lb">24h</span> ---</div>
+                <div class="chg neutral" id="chgOpen"><span class="lb">Ouverture</span> ---</div>
+            </div>
+            <div class="paxg-note">
+                <i class="bi bi-info-circle-fill"></i>
+                <span>Prix basé sur <strong>PAXG</strong> (PAX Gold) — token adossé 1:1 à l'or physique certifié LBMA London. 1 PAXG = 1 once Troy d'or fin. Converti en EUR via le taux EURUSDT Binance.</span>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="sc"><div class="sc-icon">⚖️</div><div class="sc-label">Prix / Gramme</div><div class="sc-val" id="sGram">---</div><div class="sc-sub">Or pur 24 carats</div></div>
+            <div class="sc"><div class="sc-icon">🪙</div><div class="sc-label">Prix / Once Troy</div><div class="sc-val" id="sOz">---</div><div class="sc-sub">31,1035 grammes</div></div>
+            <div class="sc"><div class="sc-icon">📦</div><div class="sc-label">Prix / Kilo</div><div class="sc-val" id="sKg">---</div><div class="sc-sub">Or fin 999,9‰</div></div>
+            <div class="sc"><div class="sc-icon">💵</div><div class="sc-label">Prix USD / Once</div><div class="sc-val" id="sUsd">---</div><div class="sc-sub">Dollar américain</div></div>
+            <div class="sc"><div class="sc-icon">🔺</div><div class="sc-label">Plus haut 24h</div><div class="sc-val" id="sHigh" style="color:var(--green)">---</div><div class="sc-sub">Maximum journalier</div></div>
+            <div class="sc"><div class="sc-icon">🔻</div><div class="sc-label">Plus bas 24h</div><div class="sc-val" id="sLow" style="color:var(--red)">---</div><div class="sc-sub">Minimum journalier</div></div>
+        </div>
+    </section>
+
+    <!-- CHART -->
+    <section class="chart-sec" aria-labelledby="chart-t">
+        <div class="chart-card">
+            <div class="chart-hdr">
+                <div class="chart-t" id="chart-t"><i class="bi bi-graph-up-arrow"></i> Graphique Or / EUR (once Troy)</div>
+                <div class="tf-wrap" role="group" aria-label="Période">
+                    <button class="tf" data-tf="1h" type="button">1H</button>
+                    <button class="tf" data-tf="4h" type="button">4H</button>
+                    <button class="tf" data-tf="1d" type="button">24H</button>
+                    <button class="tf on" data-tf="7d" type="button">7J</button>
+                    <button class="tf" data-tf="30d" type="button">30J</button>
+                    <button class="tf" data-tf="1y" type="button">1A</button>
+                </div>
+            </div>
+            <div class="chart-body">
+                <div class="chart-ld" id="chartLd"><div class="spin"></div><span>Chargement du graphique...</span></div>
+                <canvas id="goldChart"></canvas>
+            </div>
+            <div class="chart-ft"><span id="chartSrc">Source : Binance PAXG</span><span id="chartRange">---</span></div>
+        </div>
+    </section>
+
+    <!-- CONVERTER + ALERTS -->
+    <div class="row">
+        <div class="col-lg-6">
+            <section class="conv-sec" aria-labelledby="conv-t">
+                <div class="conv-card">
+                    <h3 class="conv-title" id="conv-t"><i class="bi bi-arrow-left-right" style="color:var(--gold)"></i> Convertisseur Or</h3>
+                    <div class="conv-grid">
+                        <div><div class="conv-lb">Quantité</div><input type="number" class="conv-in" id="convAmt" value="1" min="0" step="any" aria-label="Quantité"></div>
+                        <div><div class="conv-lb">Unité</div>
+                            <select class="conv-sel" id="convUnit" aria-label="Unité">
+                                <option value="oz">Once Troy</option>
+                                <option value="g" selected>Gramme</option>
+                                <option value="kg">Kilo</option>
+                            </select>
+                        </div>
+                        <div class="conv-eq">=</div>
+                        <div><div class="conv-lb">Valeur en EUR</div><div class="conv-out" id="convOut" aria-live="polite">--- €</div></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-6">
+            <section class="alrt-sec" aria-labelledby="alrt-t">
+                <div class="alrt-card">
+                    <h3 class="alrt-title" id="alrt-t"><i class="bi bi-bell-fill" style="color:var(--gold)"></i> Alertes de prix (€/once)</h3>
+                    <div class="alrt-form">
+                        <div><div class="conv-lb">Si l'or descend sous</div><input type="number" class="alrt-in" id="aLow" placeholder="Ex: 2600"></div>
+                        <div><div class="conv-lb">Si l'or monte au-dessus</div><input type="number" class="alrt-in" id="aHigh" placeholder="Ex: 2900"></div>
+                        <div><button class="btn-g" id="aBtn" type="button"><i class="bi bi-bell-fill me-1"></i>Définir</button></div>
+                    </div>
+                    <div class="alrt-tags" id="aTags"></div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- INFO -->
+    <section class="info-sec">
+        <div class="info-grid">
+            <div class="info-c"><div class="info-ic">🌍</div><div class="info-t">Réserves mondiales</div><div class="info-v">≈ 212 582 t</div><div class="info-d">Or total extrait dans l'histoire</div></div>
+            <div class="info-c"><div class="info-ic">⛏️</div><div class="info-t">Production annuelle</div><div class="info-v">≈ 3 644 t/an</div><div class="info-d">Extraction minière mondiale</div></div>
+            <div class="info-c"><div class="info-ic">🏦</div><div class="info-t">Réserves banques centrales</div><div class="info-v">≈ 36 699 t</div><div class="info-d">Réserves officielles mondiales</div></div>
+        </div>
+    </section>
+</div>
+</main>
+
+<footer class="footer-g" role="contentinfo">
+<div class="container">
+    <div class="footer-in">
+        <p style="margin-bottom:.5rem;font-size:.9rem"><strong style="color:var(--gold)">🥇 MODE 83</strong> — Gold Live Tracker</p>
+        <p>Données : <a href="https://www.binance.com/" target="_blank" rel="noopener noreferrer">Binance API</a> — PAXG (PAX Gold, adossé or physique LBMA) + taux EURUSDT — 100% gratuit, sans clé</p>
+        <p style="margin-top:.75rem">© <span id="fYear">2026</span> MODE 83 — Développée avec ❤️ par Jean-Claude Lugo</p>
+    </div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+<script>
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════
+   API BINANCE — MÊME SOURCE ÉPROUVÉE QUE LE BTC TRACKER
+   ═══════════════════════════════════════════════════════════
+   PAXG = PAX Gold, token adossé 1:1 à l'or physique LBMA.
+   1 PAXG = 1 once Troy d'or fin (31,1035 g).
+   On utilise PAXGUSDT pour le prix USD et EURUSDT pour convertir.
+   ═══════════════════════════════════════════════════════════ */
+var BN = 'https://api.binance.com/api/v3';
+var OZ_G = 31.1035; // grammes par once Troy
+
+/* État */
+var goldEurOz=0, goldUsdOz=0, eurRate=0, chartObj=null, curTF='7d', alerts=[], errs=0;
+
+/* ═══════════════════════════════════════════════════════════
+   UTILITAIRES
+   ═══════════════════════════════════════════════════════════ */
+function fmt(n,d){if(n==null||isNaN(n))return'---';return new Intl.NumberFormat('fr-FR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}).format(n)}
+function fE(n,d){return n==null||isNaN(n)?'--- €':fmt(n,d!=null?d:2)+' €'}
+function fU(n,d){return n==null||isNaN(n)?'--- $':fmt(n,d!=null?d:2)+' $'}
+function toast(m,t){var c=document.getElementById('toastBox'),d=document.createElement('div');d.className='tmsg '+(t||'info');var ic={success:'bi-check-circle-fill',error:'bi-x-circle-fill',info:'bi-info-circle-fill',warn:'bi-exclamation-triangle-fill'};d.innerHTML='<i class="bi '+(ic[t]||ic.info)+'"></i><span>'+m+'</span>';c.appendChild(d);setTimeout(function(){d.style.opacity='0';d.style.transition='opacity .3s';setTimeout(function(){d.remove()},300)},4500)}
+function setLive(s){var e=document.getElementById('liveInd');e.className='live-dot'+(s==='ok'?'':s==='loading'?' loading':' error');e.textContent=s==='ok'?'LIVE':s==='loading'?'CHARGEMENT':'ERREUR'}
+function showErr(m){document.getElementById('errMsg').textContent=m;document.getElementById('errBan').classList.add('vis')}
+function hideErr(){document.getElementById('errBan').classList.remove('vis')}
+function fetchT(u,ms){return Promise.race([fetch(u),new Promise(function(_,r){setTimeout(function(){r(new Error('Timeout'))},ms||10000)})])}
+
+/* ═══════════════════════════════════════════════════════════
+   FETCH PRIX — BINANCE PAXGUSDT + EURUSDT
+   ═══════════════════════════════════════════════════════════ */
+function fetchGold(){
+    setLive('loading');
+
+    Promise.all([
+        fetchT(BN+'/ticker/24hr?symbol=PAXGUSDT',8000).then(function(r){if(!r.ok)throw new Error('PAXG HTTP '+r.status);return r.json()}),
+        fetchT(BN+'/ticker/price?symbol=EURUSDT',8000).then(function(r){if(!r.ok)throw new Error('EUR HTTP '+r.status);return r.json()})
+    ])
+    .then(function(res){
+        var paxg=res[0], eur=res[1];
+
+        goldUsdOz=parseFloat(paxg.lastPrice);
+        eurRate=parseFloat(eur.price); // 1 EUR = X USDT
+        var newPrice=goldUsdOz/eurRate; // PAXG prix en EUR
+
+        var old=goldEurOz;
+        goldEurOz=newPrice;
+
+        // Prix principal
+        var el=document.getElementById('mainP');
+        el.textContent=fE(goldEurOz,2)+' / once Troy';
+        if(old&&old!==goldEurOz){el.classList.remove('fg','fr');void el.offsetWidth;el.classList.add(goldEurOz>old?'fg':'fr')}
+
+        // Sous-prix
+        var gramE=goldEurOz/OZ_G;
+        document.getElementById('subP').textContent=fE(gramE,2)+' / gramme  ·  '+fE(gramE*1000,2)+' / kilo';
+
+        // Timestamp
+        document.getElementById('lastUpd').textContent='Mis à jour : '+new Date().toLocaleTimeString('fr-FR');
+        document.getElementById('apiSrc').textContent='API: Binance PAXG';
+
+        // Change 24h
+        var pct24=parseFloat(paxg.priceChangePercent);
+        setBadge('chg24h',pct24);
+
+        // Open price
+        var openUsd=parseFloat(paxg.openPrice);
+        var openEur=openUsd/eurRate;
+        var openPct=((goldEurOz-openEur)/openEur)*100;
+        setBadge('chgOpen',openPct);
+
+        // Stats
+        document.getElementById('sGram').textContent=fE(gramE,2);
+        document.getElementById('sOz').textContent=fE(goldEurOz,2);
+        document.getElementById('sKg').textContent=fE(gramE*1000,0);
+        document.getElementById('sUsd').textContent=fU(goldUsdOz,2);
+
+        var highUsd=parseFloat(paxg.highPrice);
+        var lowUsd=parseFloat(paxg.lowPrice);
+        document.getElementById('sHigh').textContent=fE(highUsd/eurRate,2);
+        document.getElementById('sLow').textContent=fE(lowUsd/eurRate,2);
+
+        setLive('ok');
+        hideErr();
+        errs=0;
+
+        updateConv();
+        checkAlerts(goldEurOz);
+    })
+    .catch(function(err){
+        console.error('Gold fetch failed:',err.message);
+        errs++;
+        setLive('error');
+        showErr(errs<=2?'Connexion temporairement indisponible. Nouvelle tentative dans 30s...':'Impossible de contacter l\'API Binance. Vérifiez votre connexion internet.');
+    });
+}
+
+function setBadge(id,pct){
+    var el=document.getElementById(id);if(pct==null)return;
+    var up=pct>=0,lbEl=el.querySelector('.lb'),lb=lbEl?lbEl.textContent:'';
+    el.className='chg '+(up?'up':'down');
+    el.innerHTML='<span class="lb">'+lb+'</span><i class="bi bi-caret-'+(up?'up':'down')+'-fill"></i> '+(up?'+':'')+pct.toFixed(2)+'%';
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GRAPHIQUE — BINANCE KLINES PAXGUSDT
+   ═══════════════════════════════════════════════════════════ */
+var TF={
+    '1h':{iv:'1m',lim:60,lb:'1 Heure'},
+    '4h':{iv:'5m',lim:48,lb:'4 Heures'},
+    '1d':{iv:'15m',lim:96,lb:'24 Heures'},
+    '7d':{iv:'1h',lim:168,lb:'7 Jours'},
+    '30d':{iv:'4h',lim:180,lb:'30 Jours'},
+    '1y':{iv:'1d',lim:365,lb:'1 An'}
+};
+
+function fetchChart(tf){
+    curTF=tf;
+    var cfg=TF[tf];if(!cfg)return;
+    var ld=document.getElementById('chartLd');
+    ld.style.display='flex';ld.innerHTML='<div class="spin"></div><span>Chargement du graphique...</span>';
+
+    // On récupère les klines PAXGUSDT + le taux EUR actuel
+    Promise.all([
+        fetchT(BN+'/klines?symbol=PAXGUSDT&interval='+cfg.iv+'&limit='+cfg.lim,10000).then(function(r){if(!r.ok)throw new Error('klines HTTP '+r.status);return r.json()}),
+        fetchT(BN+'/ticker/price?symbol=EURUSDT',8000).then(function(r){if(!r.ok)throw new Error('EUR HTTP '+r.status);return r.json()})
+    ])
+    .then(function(res){
+        var klines=res[0], rate=parseFloat(res[1].price);
+        drawChart(klines,rate,cfg.lb);
+    })
+    .catch(function(err){
+        console.error('Chart fetch failed:',err.message);
+        ld.innerHTML='<i class="bi bi-exclamation-triangle" style="font-size:2rem;color:var(--red)"></i><span style="color:var(--red)">Impossible de charger le graphique</span>';
+    });
+}
+
+function drawChart(klines,rate,period){
+    var labels=[],vals=[];
+    klines.forEach(function(k){
+        var t=new Date(k[0]);
+        var closeUsd=parseFloat(k[4]);
+        var closeEur=closeUsd/rate;
+        var lb;
+        if(curTF==='1h'||curTF==='4h'||curTF==='1d')lb=t.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+        else if(curTF==='7d'||curTF==='30d')lb=t.toLocaleDateString('fr-FR',{day:'2-digit',month:'short'});
+        else lb=t.toLocaleDateString('fr-FR',{month:'short',year:'2-digit'});
+        labels.push(lb);vals.push(closeEur);
+    });
+
+    if(!vals.length){document.getElementById('chartLd').innerHTML='<span style="color:var(--text-muted)">Aucune donnée</span>';return}
+
+    var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+    var up=vals[vals.length-1]>=vals[0];
+    var lc=up?'#00d68f':'#ff5c5c';
+    var ft=up?'rgba(0,214,143,.1)':'rgba(255,92,92,.1)';
+
+    if(chartObj)chartObj.destroy();
+    var ctx=document.getElementById('goldChart').getContext('2d');
+    var gr=ctx.createLinearGradient(0,0,0,360);gr.addColorStop(0,ft);gr.addColorStop(1,'rgba(0,0,0,0)');
+
+    chartObj=new Chart(ctx,{
+        type:'line',
+        data:{labels:labels,datasets:[{label:'Or EUR/oz',data:vals,borderColor:lc,backgroundColor:gr,borderWidth:2.5,fill:true,tension:.3,pointRadius:0,pointHitRadius:20,pointHoverRadius:5,pointHoverBackgroundColor:lc,pointHoverBorderColor:'#fff',pointHoverBorderWidth:2}]},
+        options:{
+            responsive:true,maintainAspectRatio:false,
+            interaction:{intersect:false,mode:'index'},
+            plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(12,10,18,.95)',borderColor:'rgba(212,165,55,.15)',borderWidth:1,titleColor:'#c5bba8',bodyColor:'#f5f0e5',bodyFont:{family:"'JetBrains Mono'",weight:'700',size:14},titleFont:{family:"'Raleway'",size:12},padding:12,cornerRadius:10,displayColors:false,callbacks:{label:function(c){return fE(c.parsed.y,2)+' / once'}}}},
+            scales:{
+                x:{grid:{color:'rgba(212,165,55,.04)',drawBorder:false},ticks:{color:'#8a8070',font:{family:"'JetBrains Mono'",size:10},maxTicksLimit:8,maxRotation:0},border:{display:false}},
+                y:{position:'right',grid:{color:'rgba(212,165,55,.04)',drawBorder:false},ticks:{color:'#8a8070',font:{family:"'JetBrains Mono'",size:10},callback:function(v){return v>=1e3?fmt(v,0):v.toFixed(0)}},border:{display:false}}
+            }
+        }
+    });
+
+    document.getElementById('chartLd').style.display='none';
+    document.getElementById('chartSrc').textContent='Source : Binance PAXG/USDT → EUR — '+period;
+    document.getElementById('chartRange').textContent='Min: '+fE(mn,0)+' | Max: '+fE(mx,0);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CONVERTISSEUR
+   ═══════════════════════════════════════════════════════════ */
+function updateConv(){
+    if(!goldEurOz)return;
+    var v=parseFloat(document.getElementById('convAmt').value),u=document.getElementById('convUnit').value,r=document.getElementById('convOut');
+    if(isNaN(v)||v<0){r.textContent='---';return}
+    var gramE=goldEurOz/OZ_G,total;
+    if(u==='oz')total=v*goldEurOz;else if(u==='g')total=v*gramE;else total=v*gramE*1000;
+    r.textContent=fE(total,2);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ALERTES
+   ═══════════════════════════════════════════════════════════ */
+function renderAlerts(){var c=document.getElementById('aTags');c.innerHTML='';alerts.forEach(function(a,i){var t=document.createElement('span');t.className='alrt-tag';t.innerHTML=(a.type==='low'?'🔻 Sous ':'🔺 Au-dessus ')+fE(a.price,0)+'/oz <span class="rm" onclick="rmAlert('+i+')"><i class="bi bi-x-circle"></i></span>';c.appendChild(t)})}
+function addAlert(){var lo=parseFloat(document.getElementById('aLow').value),hi=parseFloat(document.getElementById('aHigh').value),ok=false;if(!isNaN(lo)&&lo>0){alerts.push({type:'low',price:lo,done:false});ok=true}if(!isNaN(hi)&&hi>0){alerts.push({type:'high',price:hi,done:false});ok=true}if(ok){toast('Alerte(s) définie(s) !','success');document.getElementById('aLow').value='';document.getElementById('aHigh').value='';renderAlerts()}else toast('Saisissez au moins un prix valide','warn')}
+function rmAlert(i){alerts.splice(i,1);renderAlerts()}
+function checkAlerts(p){alerts.forEach(function(a){if(a.done)return;var go=(a.type==='low'&&p<=a.price)||(a.type==='high'&&p>=a.price);if(go){a.done=true;var d=a.type==='low'?'passé sous':'dépassé';toast((a.type==='low'?'🔻':'🔺')+' ALERTE : Or a '+d+' '+fE(a.price,0)+'/oz ! → '+fE(p,2),a.type==='low'?'warn':'success');try{if('Notification'in window&&Notification.permission==='granted')new Notification('🥇 Alerte Or',{body:'Or a '+d+' '+fE(a.price,0)+'/oz → '+fE(p,2)})}catch(e){}}})}
+
+/* ═══════════════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('fYear').textContent=new Date().getFullYear();
+    (function ck(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('fr-FR');setTimeout(ck,1000)})();
+
+    // Navbar scroll
+    var nav=document.getElementById('mainNav'),sl=false;
+    window.addEventListener('scroll',function(){if(!sl){sl=true;requestAnimationFrame(function(){nav.classList.toggle('scrolled',window.scrollY>30);sl=false})}},{passive:true});
+
+    // Timeframe
+    document.querySelectorAll('.tf').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tf').forEach(function(x){x.classList.remove('on')});this.classList.add('on');curTF=this.dataset.tf;fetchChart(this.dataset.tf)})});
+
+    // Converter
+    document.getElementById('convAmt').addEventListener('input',updateConv);
+    document.getElementById('convUnit').addEventListener('change',updateConv);
+
+    // Alerts
+    document.getElementById('aBtn').addEventListener('click',addAlert);
+
+    // Retry
+    document.getElementById('retryBtn').addEventListener('click',function(){hideErr();errs=0;fetchGold();fetchChart(curTF)});
+
+    // Notifications
+    if('Notification'in window&&Notification.permission==='default')setTimeout(function(){Notification.requestPermission()},5000);
+
+    /* LANCEMENT */
+    fetchGold();
+    fetchChart('7d');
+
+    // Auto-refresh : prix 30s, chart 2min
+    setInterval(fetchGold,30000);
+    setInterval(function(){fetchChart(curTF)},120000);
+});
+</script>
+</body>
+</html>
